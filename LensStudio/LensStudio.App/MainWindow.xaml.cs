@@ -307,7 +307,9 @@ public partial class MainWindow : Window
     private void CameraCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_syncing) return;
+        // Trocar de camera aplica na hora (resolucao/FPS mais proximos que a nova camera suporta).
         PopulateResolutions();
+        ApplyCapture_Click(sender, e);
     }
 
     private void PopulateResolutions()

@@ -168,10 +168,10 @@
                             <CheckBox x:Name="MirrorCheck" Content="Espelhar horizontalmente" Checked="Geometry_Changed" Unchecked="Geometry_Changed" />
                             <TextBlock Text="Rotacao" Style="{StaticResource Label}" />
                             <ComboBox x:Name="RotationCombo" SelectionChanged="Geometry_Changed">
-                                <ComboBoxItem Content="0 graus" Tag="0" />
-                                <ComboBoxItem Content="90 graus (retrato)" Tag="90" />
+                                <ComboBoxItem Content="0 graus (celular em pe)" Tag="0" />
+                                <ComboBoxItem Content="90 graus (celular deitado)" Tag="90" />
                                 <ComboBoxItem Content="180 graus" Tag="180" />
-                                <ComboBoxItem Content="270 graus (retrato)" Tag="270" />
+                                <ComboBoxItem Content="270 graus (celular deitado)" Tag="270" />
                             </ComboBox>
                             <TextBlock Text="Salvar como perfil personalizado" Style="{StaticResource Label}" />
                             <Grid>

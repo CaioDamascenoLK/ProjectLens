@@ -103,6 +103,15 @@ class GlPipeline {
     @Volatile var params = FilterParams()
     /** true se o timestamp da camera ja estiver em elapsedRealtime (SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME). */
     @Volatile var timestampRealtime = true
+    /**
+     * true quando a matriz da SurfaceTexture gira a imagem 90/270 graus. A Camera2 aplica a
+     * orientacao do sensor no buffer (no A54, a traseira tem 90 graus), entao o conteudo
+     * "natural" fica em retrato mesmo com o buffer em 1920x1080. O tamanho do video de saida
+     * precisa seguir isso, senao a imagem fica achatada.
+     */
+    @Volatile var contentSwapped = false
+    /** Chamado (na thread GL) quando contentSwapped muda: o encoder precisa trocar largura/altura. */
+    var onGeometryChanged: (() -> Unit)? = null
     /** Chamado na thread GL a cada frame entregue ao encoder. */
     var onEncoderFrame: (() -> Unit)? = null
     @Volatile var renderedFrames = 0L
@@ -211,11 +220,18 @@ class GlPipeline {
         EGL14.eglMakeCurrent(display, pbuffer, pbuffer, context)
         surfaceTexture.updateTexImage()
         surfaceTexture.getTransformMatrix(stMatrix)
+        val swapped = Math.abs(stMatrix[0]) < 0.5f
+        if (swapped != contentSwapped) {
+            contentSwapped = swapped
+            Log.i(TAG, "Orientacao do buffer: conteudo ${if (swapped) "girado 90/270" else "sem giro"}")
+            onGeometryChanged?.invoke()
+        }
         var ts = surfaceTexture.timestamp
         if (!timestampRealtime) ts += SystemClock.elapsedRealtimeNanos() - System.nanoTime()
 
         val p = params
-        val rotated = p.rotation == 90 || p.rotation == 270
+        // Proporcao do conteudo apos o giro do buffer (contentSwapped) e o giro escolhido pelo usuario.
+        val rotated = (p.rotation == 90 || p.rotation == 270) != contentSwapped
         val outAspect = if (rotated) camH.toFloat() / camW else camW.toFloat() / camH
 
         if (encSurface != EGL14.EGL_NO_SURFACE) {

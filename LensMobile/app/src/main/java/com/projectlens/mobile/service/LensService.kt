@@ -185,6 +185,13 @@ class LensService : Service() {
             val pipeline = GlPipeline()
             pipeline.start()
             pipeline.params = filters
+            pipeline.onGeometryChanged = {
+                scope.launch {
+                    if (streaming) startEncoder() else sendState()
+                    val (w, h) = outputSize()
+                    update(camera = "${cameraInfo().label} ${w}x$h@${config.fps}")
+                }
+            }
             gl = pipeline
             pendingPreview?.let { (surf, w, h) -> pipeline.setPreviewSurface(surf, w, h) }
             camera = CameraController(this).also { c ->
@@ -232,12 +239,18 @@ class LensService : Service() {
         val pipeline = gl ?: return
         pipeline.setCameraBufferSize(size.width, size.height)
         pipeline.timestampRealtime = info.timestampRealtime
+        // Palpite inicial (corrigido no primeiro quadro pela matriz real da SurfaceTexture).
+        pipeline.contentSwapped = info.sensorOrientation % 180 != 0
         camera?.open(info, pipeline.cameraSurface, config.fps)
-        update(camera = "${info.label} ${size.width}x${size.height}@${config.fps}")
+        val (ow, oh) = outputSize()
+        update(camera = "${info.label} ${ow}x$oh@${config.fps}")
     }
 
-    private fun outputSize(): Pair<Int, Int> =
-        if (filters.rotation == 90 || filters.rotation == 270) config.height to config.width else config.width to config.height
+    /** Tamanho do video codificado: segue o giro do buffer da camera e o giro escolhido no Studio. */
+    private fun outputSize(): Pair<Int, Int> {
+        val swap = (filters.rotation == 90 || filters.rotation == 270) != (gl?.contentSwapped == true)
+        return if (swap) config.height to config.width else config.width to config.height
+    }
 
     private fun startEncoder() {
         stopEncoder()
