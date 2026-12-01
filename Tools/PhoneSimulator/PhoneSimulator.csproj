@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Simulador do Lens Mobile para desenvolvimento/testes do Lens Studio sem celular.
+    Fala o protocolo real (handshake, criptografia, controle, video H.264 e audio PCM).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\LensStudio\LensStudio.Core\LensStudio.Core.csproj" />
+  </ItemGroup>
+</Project>

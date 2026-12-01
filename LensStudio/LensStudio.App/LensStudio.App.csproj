@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LensStudio</AssemblyName>
+    <RootNamespace>LensStudio.App</RootNamespace>
+    <ApplicationIcon>Assets\lens.ico</ApplicationIcon>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <Version>1.0.0</Version>
+    <Product>Lens Studio</Product>
+    <LangVersion>12</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LensStudio.Media\LensStudio.Media.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\lens.ico" />
+  </ItemGroup>
+
+  <!-- Copia DLLs do FFmpeg (Tools\get-ffmpeg.ps1) e o softcam.dll para a pasta de saida, se existirem. -->
+  <ItemGroup>
+    <None Include="..\ffmpeg\*.dll" Link="ffmpeg\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\ffmpeg')" />
+    <None Include="..\VirtualCamera\bin\softcam.dll" Link="softcam.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\VirtualCamera\bin\softcam.dll')" />
+  </ItemGroup>
+
+</Project>

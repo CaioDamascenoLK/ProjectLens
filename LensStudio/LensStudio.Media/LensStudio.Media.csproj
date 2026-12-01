@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Motor de midia do Lens Studio (sem UI): decodificacao H.264 (FFmpeg),
+    webcam virtual (softcam/DirectShow), reproducao de audio (NAudio),
+    metricas e o orquestrador StudioEngine.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>LensStudio.Media</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LensStudio.Core\LensStudio.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Pacotes reais (Windows / Visual Studio). Em ambientes sem NuGet ver Tools/verify-offline. -->
+  <ItemGroup Condition="'$(LensOfflineRefs)' != 'true'">
+    <PackageReference Include="FFmpeg.AutoGen" Version="9.0.1.1" />
+    <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
+  </ItemGroup>
+
+</Project>

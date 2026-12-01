@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LensStudio.Core", "LensStudio.Core\LensStudio.Core.csproj", "{C406F807-68F4-4F5F-A8B2-16BC89EA221E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LensStudio.Media", "LensStudio.Media\LensStudio.Media.csproj", "{A074B770-CBEC-4C83-88E9-B7FF228D60CB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LensStudio.Tests", "LensStudio.Tests\LensStudio.Tests.csproj", "{656EE42B-F6FA-4FF3-98A8-86B849169C80}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhoneSimulator", "..\Tools\PhoneSimulator\PhoneSimulator.csproj", "{C86CDE7C-AA46-441A-94FA-626C87F299AE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LensStudio.E2E", "LensStudio.E2E\LensStudio.E2E.csproj", "{3CF0900D-2AC1-40C9-90FD-B88A96044568}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LensStudio.App", "LensStudio.App\LensStudio.App.csproj", "{7B1E2C55-4A3D-4F1B-9C2E-6D8A1B2C3D4E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7B1E2C55-4A3D-4F1B-9C2E-6D8A1B2C3D4E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B1E2C55-4A3D-4F1B-9C2E-6D8A1B2C3D4E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B1E2C55-4A3D-4F1B-9C2E-6D8A1B2C3D4E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B1E2C55-4A3D-4F1B-9C2E-6D8A1B2C3D4E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C406F807-68F4-4F5F-A8B2-16BC89EA221E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C406F807-68F4-4F5F-A8B2-16BC89EA221E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C406F807-68F4-4F5F-A8B2-16BC89EA221E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C406F807-68F4-4F5F-A8B2-16BC89EA221E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A074B770-CBEC-4C83-88E9-B7FF228D60CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A074B770-CBEC-4C83-88E9-B7FF228D60CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A074B770-CBEC-4C83-88E9-B7FF228D60CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A074B770-CBEC-4C83-88E9-B7FF228D60CB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{656EE42B-F6FA-4FF3-98A8-86B849169C80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{656EE42B-F6FA-4FF3-98A8-86B849169C80}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{656EE42B-F6FA-4FF3-98A8-86B849169C80}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{656EE42B-F6FA-4FF3-98A8-86B849169C80}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C86CDE7C-AA46-441A-94FA-626C87F299AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C86CDE7C-AA46-441A-94FA-626C87F299AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C86CDE7C-AA46-441A-94FA-626C87F299AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C86CDE7C-AA46-441A-94FA-626C87F299AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3CF0900D-2AC1-40C9-90FD-B88A96044568}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3CF0900D-2AC1-40C9-90FD-B88A96044568}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3CF0900D-2AC1-40C9-90FD-B88A96044568}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3CF0900D-2AC1-40C9-90FD-B88A96044568}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

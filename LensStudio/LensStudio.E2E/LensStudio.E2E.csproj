@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Teste ponta a ponta do motor do Lens Studio contra o PhoneSimulator:
+    pareamento, recepcao, decodificacao H.264 real (FFmpeg), latencia e reconexao automatica.
+    Uso: dotnet run (argumentos: caminho do PhoneSimulator.dll e arquivo .h264)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LensStudio.Media\LensStudio.Media.csproj" />
+  </ItemGroup>
+</Project>

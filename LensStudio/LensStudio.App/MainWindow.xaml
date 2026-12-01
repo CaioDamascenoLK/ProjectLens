@@ -1,0 +1,240 @@
+<Window x:Class="LensStudio.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lens Studio" Width="1360" Height="820" MinWidth="1040" MinHeight="640"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        Icon="Assets/lens.ico" WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="400" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ Coluna esquerda: cabecalho, preview e metricas ============ -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <DockPanel Margin="0,0,0,12">
+                <Border Width="34" Height="34" CornerRadius="9" Background="{StaticResource Accent}" VerticalAlignment="Center">
+                    <Grid>
+                        <Ellipse Width="20" Height="20" Stroke="White" StrokeThickness="2.5" />
+                        <Ellipse Width="7" Height="7" Fill="White" />
+                    </Grid>
+                </Border>
+                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Lens Studio" FontSize="19" FontWeight="SemiBold" />
+                    <TextBlock x:Name="DeviceText" Text="Nenhum dispositivo conectado" Foreground="{StaticResource Muted}" FontSize="12" />
+                </StackPanel>
+                <Border x:Name="StatusPill" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        CornerRadius="12" Padding="12,5" Background="#2A2438">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{StaticResource Muted}" VerticalAlignment="Center" />
+                        <TextBlock x:Name="StatusText" Text="Desconectado" Margin="7,0,0,0" FontSize="12" />
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+
+            <Border Grid.Row="1" Background="Black" CornerRadius="14" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" ClipToBounds="True">
+                <Grid>
+                    <Image x:Name="Preview" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" />
+                    <StackPanel x:Name="NoSignal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="Sem sinal" FontSize="20" HorizontalAlignment="Center" Foreground="{StaticResource Muted}" />
+                        <TextBlock x:Name="NoSignalHint" Text="Abra o Lens Mobile no celular e conecte pela aba Conexao." Margin="0,6,0,0"
+                                   HorizontalAlignment="Center" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="420" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Metricas -->
+            <UniformGrid Grid.Row="2" Columns="5" Rows="2" Margin="0,12,0,0">
+                <UniformGrid.Resources>
+                    <Style TargetType="Border" BasedOn="{StaticResource CardBorder}">
+                        <Setter Property="Margin" Value="0,0,8,8" />
+                        <Setter Property="Padding" Value="10,8" />
+                    </Style>
+                </UniformGrid.Resources>
+                <Border><StackPanel><TextBlock Text="Resolucao" Style="{StaticResource Label}" Margin="0" /><TextBlock x:Name="MRes" Text="-" FontSize="15" FontWeight="SemiBold" /></StackPanel></Border>
+                <Border><StackPanel><TextBlock Text="FPS (decodificado)" Style="{StaticResource Label}" Margin="0" /><TextBlock x:Name="MFps" Text="-" FontSize="15" FontWeight="SemiBold" /></StackPanel></Border>
+                <Border><StackPanel><TextBlock Text="Bitrate" Style="{StaticResource Label}" Margin="0" /><TextBlock x:Name="MBitrate" Text="-" FontSize="15" FontWeight="SemiBold" /></StackPanel></Border>
+                <Border><StackPanel><TextBlock Text="Latencia estimada" Style="{StaticResource Label}" Margin="0" /><TextBlock x:Name="MLatency" Text="-" FontSize="15" FontWeight="SemiBold" /></StackPanel></Border>
+                <Border><StackPanel><TextBlock Text="Webcam virtual" Style="{StaticResource Label}" Margin="0" /><TextBlock x:Name="MVcam" Text="-" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" /></StackPanel></Border>
+                <Border><StackPanel><TextBlock Text="CPU (Lens Studio)" Style="{StaticResource Label}" Margin="0" /><TextBlock x:Name="MCpu" Text="-" FontSize="15" FontWeight="SemiBold" /></StackPanel></Border>
+                <Border><StackPanel><TextBlock Text="Memoria" Style="{StaticResource Label}" Margin="0" /><TextBlock x:Name="MMem" Text="-" FontSize="15" FontWeight="SemiBold" /></StackPanel></Border>
+                <Border><StackPanel><TextBlock Text="RTT da rede" Style="{StaticResource Label}" Margin="0" /><TextBlock x:Name="MRtt" Text="-" FontSize="15" FontWeight="SemiBold" /></StackPanel></Border>
+                <Border><StackPanel><TextBlock Text="Decodificacao" Style="{StaticResource Label}" Margin="0" /><TextBlock x:Name="MDecoder" Text="-" FontSize="15" FontWeight="SemiBold" /></StackPanel></Border>
+                <Border><StackPanel><TextBlock Text="Descartes / A-V" Style="{StaticResource Label}" Margin="0" /><TextBlock x:Name="MDrops" Text="-" FontSize="15" FontWeight="SemiBold" /></StackPanel></Border>
+            </UniformGrid>
+        </Grid>
+
+        <!-- ============ Coluna direita: paineis ============ -->
+        <Border Grid.Column="2" Background="{StaticResource Panel}" CornerRadius="14" Padding="14" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+            <TabControl x:Name="Tabs">
+                <!-- Conexao -->
+                <TabItem Header="Conexao">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Dispositivos na rede" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                            <ListBox x:Name="DiscoveredList" Height="120" DisplayMemberPath="Display" />
+                            <TextBlock Text="Endereco manual (IP do celular)" Style="{StaticResource Label}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="80" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="HostBox" />
+                                <TextBox x:Name="PortBox" Grid.Column="2" Text="47801" />
+                            </Grid>
+                            <TextBlock Text="Codigo de pareamento (somente na primeira conexao)" Style="{StaticResource Label}" />
+                            <TextBox x:Name="CodeBox" FontSize="16" FontFamily="Consolas" MaxLength="9" />
+                            <WrapPanel Margin="0,8,0,0">
+                                <Button x:Name="ConnectBtn" Content="Conectar" Style="{StaticResource PrimaryButton}" Click="ConnectBtn_Click" />
+                                <Button x:Name="DisconnectBtn" Content="Desconectar" Click="DisconnectBtn_Click" />
+                            </WrapPanel>
+                            <TextBlock x:Name="ConnectError" Foreground="{StaticResource Danger}" TextWrapping="Wrap" FontSize="12" />
+
+                            <TextBlock Text="Dispositivos pareados" Style="{StaticResource SectionTitle}" />
+                            <ListBox x:Name="KnownList" Height="110" />
+                            <WrapPanel>
+                                <Button Content="Conectar ao selecionado" Click="ConnectKnown_Click" />
+                                <Button Content="Esquecer" Click="ForgetKnown_Click" />
+                            </WrapPanel>
+
+                            <TextBlock Text="Transmissao" Style="{StaticResource SectionTitle}" />
+                            <CheckBox x:Name="AutoReconnectCheck" Content="Reconectar automaticamente" Checked="Options_Changed" Unchecked="Options_Changed" />
+                            <CheckBox x:Name="AutoStartCheck" Content="Iniciar o video ao conectar" Checked="Options_Changed" Unchecked="Options_Changed" />
+                            <WrapPanel>
+                                <Button Content="Iniciar video" Click="StartStream_Click" />
+                                <Button Content="Parar video" Click="StopStream_Click" />
+                                <Button Content="Pedir keyframe" Click="Keyframe_Click" />
+                            </WrapPanel>
+                            <TextBlock Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0"
+                                       Text="USB: ative &quot;Ancoragem USB&quot; (USB Tethering) no celular. O dispositivo aparece na lista marcado como USB, usando a mesma conexao criptografada." />
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- Camera -->
+                <TabItem Header="Camera">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Captura" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                            <TextBlock Text="Camera / lente" Style="{StaticResource Label}" />
+                            <ComboBox x:Name="CameraCombo" SelectionChanged="CameraCombo_SelectionChanged" />
+                            <Grid Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="110" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Resolucao" Style="{StaticResource Label}" />
+                                    <ComboBox x:Name="ResolutionCombo" SelectionChanged="ResolutionCombo_SelectionChanged" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="FPS" Style="{StaticResource Label}" />
+                                    <ComboBox x:Name="FpsCombo" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock x:Name="BitrateLabel" Text="Bitrate" Style="{StaticResource Label}" />
+                            <Slider x:Name="BitrateSlider" Minimum="1000" Maximum="40000" TickFrequency="500" IsSnapToTickEnabled="True" ValueChanged="BitrateSlider_ValueChanged" />
+                            <CheckBox x:Name="AdaptiveCheck" Content="Bitrate adaptativo (reduz em congestionamento)" />
+                            <Button Content="Aplicar captura" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Click="ApplyCapture_Click" />
+                            <TextBlock x:Name="EncoderText" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap" />
+
+                            <TextBlock Text="Controles do sensor" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"
+                                       Text="Somente controles que a camera realmente suporta ficam habilitados." />
+                            <StackPanel x:Name="CameraControlsPanel" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- Imagem -->
+                <TabItem Header="Imagem">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Perfil de imagem" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                            <ComboBox x:Name="ProfileCombo" SelectionChanged="ProfileCombo_SelectionChanged" />
+                            <TextBlock Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"
+                                       Text="Processado na GPU do celular antes da codificacao (sem custo para o PC). Cada filtro pode ser ligado e desligado." />
+                            <StackPanel x:Name="FiltersPanel" Margin="0,6,0,0" />
+                            <CheckBox x:Name="MirrorCheck" Content="Espelhar horizontalmente" Checked="Geometry_Changed" Unchecked="Geometry_Changed" />
+                            <TextBlock Text="Rotacao" Style="{StaticResource Label}" />
+                            <ComboBox x:Name="RotationCombo" SelectionChanged="Geometry_Changed">
+                                <ComboBoxItem Content="0 graus" Tag="0" />
+                                <ComboBoxItem Content="90 graus (retrato)" Tag="90" />
+                                <ComboBoxItem Content="180 graus" Tag="180" />
+                                <ComboBoxItem Content="270 graus (retrato)" Tag="270" />
+                            </ComboBox>
+                            <TextBlock Text="Salvar como perfil personalizado" Style="{StaticResource Label}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="ProfileNameBox" Margin="0,0,8,0" />
+                                <Button Grid.Column="1" Content="Salvar" Click="SaveProfile_Click" Margin="0" />
+                            </Grid>
+                            <Button Content="Restaurar tudo (Natural)" HorizontalAlignment="Left" Click="ResetImage_Click" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- Audio -->
+                <TabItem Header="Audio">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Microfone" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                            <RadioButton x:Name="AudioPcRadio" Content="Manter o microfone do computador" GroupName="mic" Checked="AudioMode_Changed" />
+                            <RadioButton x:Name="AudioPhoneRadio" Content="Usar o microfone do celular" GroupName="mic" Checked="AudioMode_Changed" />
+                            <StackPanel x:Name="PhoneAudioPanel">
+                                <TextBlock Text="Fonte de audio no celular" Style="{StaticResource Label}" />
+                                <ComboBox x:Name="AudioSourceCombo" />
+                                <TextBlock Text="Taxa de amostragem" Style="{StaticResource Label}" />
+                                <ComboBox x:Name="SampleRateCombo" />
+                                <TextBlock x:Name="GainLabel" Text="Ganho" Style="{StaticResource Label}" />
+                                <Slider x:Name="GainSlider" Minimum="0" Maximum="4" TickFrequency="0.1" IsSnapToTickEnabled="True" ValueChanged="GainSlider_ValueChanged" />
+                                <CheckBox x:Name="NoiseCheck" Content="Supressao de ruido (quando o aparelho oferece)" />
+                                <TextBlock Text="Saida no PC" Style="{StaticResource Label}" />
+                                <ComboBox x:Name="AudioOutCombo" />
+                                <TextBlock Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"
+                                           Text="Para usar como microfone no Discord/Zoom, escolha um cabo virtual (ex.: CABLE Input do VB-CABLE) e selecione CABLE Output como microfone no app." />
+                                <TextBlock x:Name="VolumeLabel" Text="Volume de monitoramento" Style="{StaticResource Label}" />
+                                <Slider x:Name="VolumeSlider" Minimum="0" Maximum="1" ValueChanged="VolumeSlider_ValueChanged" />
+                                <TextBlock Text="Nivel no celular" Style="{StaticResource Label}" />
+                                <ProgressBar x:Name="LevelBar" Minimum="-60" Maximum="0" Value="-60" />
+                            </StackPanel>
+                            <Button Content="Aplicar audio" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Click="ApplyAudio_Click" Margin="0,12,0,0" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- Diagnostico -->
+                <TabItem Header="Diagnostico">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top">
+                            <TextBlock Text="Webcam virtual" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                            <CheckBox x:Name="VcamCheck" Content="Publicar como webcam no Windows" Checked="Vcam_Changed" Unchecked="Vcam_Changed" />
+                            <TextBlock x:Name="VcamStatus" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" />
+                            <CheckBox x:Name="HwDecodeCheck" Content="Decodificacao por hardware (D3D11VA) - aplica na proxima conexao" Checked="Options_Changed" Unchecked="Options_Changed" />
+                            <TextBlock x:Name="PhoneInfo" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,0" />
+                            <WrapPanel Margin="0,6,0,0">
+                                <Button Content="Abrir pasta de logs" Click="OpenLogs_Click" />
+                                <Button Content="Copiar relatorio" Click="CopyReport_Click" />
+                            </WrapPanel>
+                            <TextBlock Text="Log" Style="{StaticResource SectionTitle}" />
+                        </StackPanel>
+                        <ListBox x:Name="LogList" FontFamily="Consolas" FontSize="11" />
+                    </DockPanel>
+                </TabItem>
+            </TabControl>
+        </Border>
+    </Grid>
+</Window>

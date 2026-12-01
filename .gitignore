@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+dist/
+LensStudio/ffmpeg/
+LensStudio/VirtualCamera/bin/
+LensMobile/.gradle/
+LensMobile/build/
+LensMobile/app/build/
+LensMobile/local.properties
+.idea/

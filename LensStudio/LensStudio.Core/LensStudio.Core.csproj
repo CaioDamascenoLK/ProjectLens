@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Nucleo multiplataforma do Lens Studio: protocolo, criptografia, conexao,
+    descoberta, registro de dispositivos, configuracoes e logs.
+    Sem dependencias NuGet, para poder ser compilado e testado em qualquer SO.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>LensStudio.Core</RootNamespace>
+    <LangVersion>12</LangVersion>
+  </PropertyGroup>
+
+</Project>
