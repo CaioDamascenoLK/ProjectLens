@@ -1,0 +1,62 @@
+# Gera o APK (Lens Mobile) e o executavel Windows (Lens Studio) nos servidores do GitHub.
+# Resultado: aba "Actions" > execucao > secao "Artifacts" (LensMobile-apk e LensStudio-win-x64).
+name: Build Project Lens
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: APK (Lens Mobile)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Testes JVM + APK debug
+        working-directory: LensMobile
+        run: |
+          chmod +x gradlew
+          ./gradlew test assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LensMobile-apk
+          path: LensMobile/app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: android-test-reports
+          path: LensMobile/app/build/reports
+
+  windows:
+    name: EXE (Lens Studio)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: FFmpeg
+        shell: pwsh
+        run: ./Tools/get-ffmpeg.ps1
+      - name: Webcam virtual (softcam)
+        shell: pwsh
+        continue-on-error: true
+        run: ./Tools/get-softcam.ps1
+      - name: Testes do nucleo
+        run: dotnet run --project LensStudio/LensStudio.Tests -c Release
+      - name: Publicar executavel
+        shell: pwsh
+        run: |
+          dotnet publish LensStudio/LensStudio.App/LensStudio.App.csproj -c Release -r win-x64 --self-contained true -o dist/LensStudio
+          if (Test-Path LensStudio/VirtualCamera/bin/softcam.dll) { Copy-Item LensStudio/VirtualCamera/bin/softcam.dll dist/LensStudio/ }
+          Copy-Item Tools/register-virtualcam.ps1 dist/LensStudio/
+          Get-ChildItem dist/LensStudio -Filter *.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LensStudio-win-x64
+          path: dist/LensStudio
