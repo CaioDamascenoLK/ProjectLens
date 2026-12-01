@@ -23,7 +23,9 @@ Expand-Archive "$work.zip" -DestinationPath $work -Force
 $src = Get-ChildItem $work -Directory | Select-Object -First 1
 
 Write-Host "Compilando softcam (Release x64)..."
-& $msbuild (Join-Path $src.FullName "softcam.sln") /p:Configuration=Release /p:Platform=x64 /m /v:minimal
+# Compila so o projeto "softcam" (e suas dependencias BaseClasses/softcamcore). Os projetos de
+# teste do softcam (core_tests, dll_tests) precisam de pacotes NuGet e nao sao necessarios.
+& $msbuild (Join-Path $src.FullName "softcam.sln") /t:softcam /p:Configuration=Release /p:Platform=x64 /m /v:minimal
 if ($LASTEXITCODE -ne 0) { throw "Falha ao compilar o softcam" }
 
 $dll = Get-ChildItem $src.FullName -Recurse -Filter softcam.dll | Where-Object { $_.FullName -match "x64\\Release" } | Select-Object -First 1

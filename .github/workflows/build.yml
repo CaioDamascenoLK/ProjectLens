@@ -16,7 +16,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - name: Testes JVM + APK debug
         working-directory: LensMobile
         run: |
