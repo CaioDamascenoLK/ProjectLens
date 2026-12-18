@@ -76,7 +76,8 @@ class FilterParams {
  * (b) Surface de preview da tela do celular.
  */
 class GlPipeline {
-    private val thread = HandlerThread("lens-gl").apply { start() }
+    // Prioridade de display: em segundo plano o Android rebaixa threads comuns e o FPS cai.
+    private val thread = HandlerThread("lens-gl", android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY).apply { start() }
     private val handler = Handler(thread.looper)
 
     private var display: EGLDisplay = EGL14.EGL_NO_DISPLAY

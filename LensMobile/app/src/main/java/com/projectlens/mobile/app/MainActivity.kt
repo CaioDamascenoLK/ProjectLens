@@ -95,6 +95,31 @@ class MainActivity : Activity(), SurfaceHolder.Callback {
         super.onStop()
     }
 
+    /**
+     * Pede (uma vez) para o Android nao economizar bateria no Lens Mobile. Sem isso, a
+     * Samsung coloca o app "em suspensao" em segundo plano e o FPS cai.
+     */
+    private fun askBatteryExemption() {
+        val pm = getSystemService(android.os.PowerManager::class.java)
+        if (pm.isIgnoringBatteryOptimizations(packageName)) return
+        val prefs = getSharedPreferences("lens", MODE_PRIVATE)
+        if (prefs.getBoolean("askedBattery", false)) return
+        prefs.edit().putBoolean("askedBattery", true).apply()
+        AlertDialog.Builder(this)
+            .setTitle("Manter o FPS em segundo plano")
+            .setMessage("Para a camera nao perder FPS com o app minimizado ou a tela apagada, permita que o Lens Mobile rode sem restricao de bateria.")
+            .setPositiveButton("Permitir") { _, _ ->
+                try {
+                    startActivity(Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                        .setData(android.net.Uri.parse("package:$packageName")))
+                } catch (_: Exception) {
+                    startActivity(Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                }
+            }
+            .setNegativeButton("Agora nao", null)
+            .show()
+    }
+
     private fun startLens() {
         val needed = mutableListOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
         if (Build.VERSION.SDK_INT >= 33) needed.add(Manifest.permission.POST_NOTIFICATIONS)
@@ -105,6 +130,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback {
         }
         startForegroundService(Intent(this, LensService::class.java))
         bindService(Intent(this, LensService::class.java), connection, 0)
+        askBatteryExemption()
     }
 
     private fun stopLens() {

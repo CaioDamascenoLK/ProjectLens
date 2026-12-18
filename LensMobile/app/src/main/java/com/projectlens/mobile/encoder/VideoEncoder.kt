@@ -87,6 +87,7 @@ class VideoEncoder(
     }
 
     private fun drain() {
+        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY)
         val info = MediaCodec.BufferInfo()
         while (running) {
             val idx = try {

@@ -85,6 +85,7 @@ class AudioCapture(
     }
 
     private fun loop(rec: AudioRecord, rate: Int) {
+        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO)
         val samples = rate / 100 // 10 ms
         val buf = ShortArray(samples)
         val bytes = ByteArray(samples * 2)

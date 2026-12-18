@@ -123,6 +123,7 @@ class ClientSession(
     }
 
     private fun sendLoop() {
+        try { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DISPLAY) } catch (_: Throwable) {}
         try {
             while (!closed) {
                 val o = queue.poll(200, TimeUnit.MILLISECONDS) ?: continue

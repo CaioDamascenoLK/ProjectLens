@@ -158,7 +158,16 @@ public sealed class StudioEngine : IAsyncDisposable
         SaveSettings();
         _videoQueue = Channel.CreateBounded<VideoPacket>(new BoundedChannelOptions(120) { SingleReader = true, FullMode = BoundedChannelFullMode.DropOldest });
         var queue = _videoQueue;
-        _decodeTask = Task.Run(() => DecodeLoop(queue, conn));
+        var decodeDone = new TaskCompletionSource();
+        var decodeThread = new Thread(() =>
+        {
+            try { DecodeLoop(queue, conn).GetAwaiter().GetResult(); }
+            catch (Exception e) { Log.E("Decoder", "Thread de decodificacao terminou com erro", e); }
+            finally { decodeDone.TrySetResult(); }
+        })
+        { Name = "lens-decode", IsBackground = true, Priority = ThreadPriority.AboveNormal };
+        decodeThread.Start();
+        _decodeTask = decodeDone.Task;
         conn.VideoReceived += v =>
         {
             if (!queue.Writer.TryWrite(v)) Interlocked.Increment(ref _droppedLocal);
@@ -272,23 +281,30 @@ public sealed class StudioEngine : IAsyncDisposable
 
     // ------------------------------------------------------------------ decodificacao
 
-    private async Task DecodeLoop(Channel<VideoPacket> queue, LensConnection conn)
+    /// <summary>
+    /// Laco de decodificacao SINCRONO, rodando na thread dedicada "lens-decode" (prioridade alta).
+    /// Antes era async: depois de cada await ele voltava num thread do pool, que o Windows
+    /// rebaixa quando a janela esta minimizada.
+    /// </summary>
+    private Task DecodeLoop(Channel<VideoPacket> queue, LensConnection conn)
     {
-        if (MediaError != null) return;
+        if (MediaError != null) return Task.CompletedTask;
         H264Decoder decoder;
         try { decoder = new H264Decoder(_buffers[0].Width, _buffers[0].Height, Settings.HardwareDecoding); }
         catch (Exception e)
         {
             Log.E("Decoder", "Falha ao criar decoder com hardware, tentando software", e);
             try { decoder = new H264Decoder(_buffers[0].Width, _buffers[0].Height, false); }
-            catch (Exception e2) { MediaError = "Decoder indisponivel: " + e2.Message; Log.E("Decoder", MediaError); return; }
+            catch (Exception e2) { MediaError = "Decoder indisponivel: " + e2.Message; Log.E("Decoder", MediaError); return Task.CompletedTask; }
         }
         _decoder = decoder;
         bool waitingKey = true;
         long lastKeyRequest = 0;
         try
         {
-            await foreach (var pkt in queue.Reader.ReadAllAsync(_cts.Token))
+            var reader = queue.Reader;
+            while (reader.WaitToReadAsync(_cts.Token).AsTask().GetAwaiter().GetResult())
+            while (reader.TryRead(out var pkt))
             {
                 // Atraso acumulado: descarta ate o proximo keyframe para voltar ao tempo real.
                 if (queue.Reader.Count > 8 && !pkt.IsKeyframe && !pkt.IsConfig)
@@ -345,6 +361,7 @@ public sealed class StudioEngine : IAsyncDisposable
             _decoder = null;
             decoder.Dispose();
         }
+        return Task.CompletedTask;
     }
 
     /// <summary>A UI chama apos copiar o quadro para a tela (controle de fluxo do preview).</summary>

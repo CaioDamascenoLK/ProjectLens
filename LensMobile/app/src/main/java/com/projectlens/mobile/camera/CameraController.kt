@@ -88,7 +88,7 @@ data class CameraControls(
  */
 class CameraController(context: Context) {
     private val manager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
-    private val thread = HandlerThread("lens-camera").apply { start() }
+    private val thread = HandlerThread("lens-camera", android.os.Process.THREAD_PRIORITY_DISPLAY).apply { start() }
     private val handler = Handler(thread.looper)
 
     private var device: CameraDevice? = null
