@@ -1,9 +1,13 @@
 # Gera o APK (Lens Mobile) e o executavel Windows (Lens Studio) nos servidores do GitHub.
-# Resultado: aba "Actions" > execucao > secao "Artifacts" (LensMobile-apk e LensStudio-win-x64).
+# - Todo push: aba "Actions" > execucao > "Artifacts" (LensMobile-apk e LensStudio-win-x64).
+# - Push de uma tag "v*" (ex.: git tag v1.1.0 && git push origin v1.1.0): alem disso, publica
+#   um Release no GitHub com o APK e o zip do Lens Studio anexados, usando RELEASE_NOTES.md.
 name: Build Project Lens
 
 on:
   push:
+    branches: ["**"]
+    tags: ["v*"]
   workflow_dispatch:
 
 jobs:
@@ -59,3 +63,34 @@ jobs:
         with:
           name: LensStudio-win-x64
           path: dist/LensStudio
+
+  release:
+    name: Publicar Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: LensMobile-apk
+          path: out/apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: LensStudio-win-x64
+          path: out/LensStudio
+      - name: Empacotar
+        run: |
+          V="${GITHUB_REF_NAME}"
+          mkdir -p release
+          cp out/apk/app-debug.apk "release/LensMobile-${V}.apk"
+          (cd out && zip -qr "../release/LensStudio-${V}-win-x64.zip" LensStudio)
+          ls -la release
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Project Lens ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          generate_release_notes: true
+          files: release/*

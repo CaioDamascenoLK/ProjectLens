@@ -1,5 +1,5 @@
 ; Instalador do Lens Studio (Inno Setup 6). Gerado por Tools\build-windows.ps1.
-#define AppVersion "1.0.0"
+#define AppVersion "1.1.0"
 
 [Setup]
 AppId={{8D1B6E2A-5C3F-4E7A-9B1D-2F4C6A8E0B13}

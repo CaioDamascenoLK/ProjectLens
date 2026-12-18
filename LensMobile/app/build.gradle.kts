@@ -7,12 +7,24 @@ android {
     namespace = "com.projectlens.mobile"
     compileSdk = 35
 
+    // Chave de assinatura de DESENVOLVIMENTO fixa (versionada de proposito). Sem ela, cada build
+    // do GitHub Actions gera uma chave debug nova e o Android recusa instalar um APK por cima do outro.
+    // Nao e segredo: serve so para builds de teste. Para a Play Store, usar uma chave privada.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("lens-dev.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     defaultConfig {
         applicationId = "com.projectlens.mobile"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0-dev"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
